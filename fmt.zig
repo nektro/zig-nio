@@ -923,3 +923,20 @@ pub fn allocPrintZ(allocator: std.mem.Allocator, comptime fmt: []const u8, args:
     const result = try allocPrint(allocator, fmt ++ "\x00", args);
     return result[0 .. result.len - 1 :0];
 }
+
+pub fn IntBuf(I: type) type {
+    return struct {
+        pub fn fmt(int: I) Buffer {
+            var buf: Buffer = .empty;
+            buf.append(bufPrint(buf.rest(), "{d}", .{int}) catch unreachable);
+            return buf;
+        }
+
+        pub const Buffer = extras.BoundedArray(len, u8);
+
+        pub const len = @max(
+            comptimePrint("{d}", .{std.math.minInt(I)}).len,
+            comptimePrint("{d}", .{std.math.maxInt(I)}).len,
+        );
+    };
+}
