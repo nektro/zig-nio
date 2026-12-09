@@ -185,6 +185,7 @@ pub fn Readable(T: type, this_kind: enum { _var, _const, _bare }) type {
             return list.toOwnedSlice();
         }
 
+        /// Returned slice is not suffixed by needle but buf will contain it.
         pub fn readUntilDelimiter(self: Self, buf: []u8, needle: u8) ![]u8 {
             for (buf, 0..) |*c, i| {
                 const b = try readByte(self);
