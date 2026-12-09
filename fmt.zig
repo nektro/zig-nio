@@ -928,7 +928,8 @@ pub fn IntBuf(I: type) type {
     return struct {
         pub fn fmt(int: I) Buffer {
             var buf: Buffer = .empty;
-            buf.append(bufPrint(buf.rest(), "{d}", .{int}) catch unreachable);
+            const written = bufPrint(buf.rest(), "{d}", .{int}) catch unreachable;
+            buf.len += written.len;
             return buf;
         }
 
