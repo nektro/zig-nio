@@ -738,7 +738,7 @@ fn invalidFmtError(comptime fmt: []const u8, value: anytype) void {
     @compileError("invalid format string '" ++ fmt ++ "' for type '" ++ @typeName(@TypeOf(value)) ++ "'");
 }
 
-fn formatBuf(buf: []const u8, options: FormatOptions, writer: anytype) !void {
+pub fn formatBuf(buf: []const u8, options: FormatOptions, writer: anytype) !void {
     if (options.width) |min_width| {
         // In case of error assume the buffer content is ASCII-encoded
         const width = std.unicode.utf8CountCodepoints(buf) catch buf.len;
